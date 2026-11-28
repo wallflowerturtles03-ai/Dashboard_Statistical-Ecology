@@ -325,6 +325,7 @@ with detail_column:
 # The comparison table now occupies the former full-width chart section.
 st.write("")
 st.markdown('<div class="section-title">Quadrant comparison</div><div class="section-note">Select a row to update the map and selected-quadrant details.</div>', unsafe_allow_html=True)
+st.download_button("Download quadrant summary CSV", summary_df.to_csv(index=False), file_name="karnala-quadrant-summary.csv", mime="text/csv")
 summary = []
 for q in rows:
     item = tree_info[q]
@@ -373,5 +374,4 @@ st.dataframe(
 
 st.markdown('<div class="closing">', unsafe_allow_html=True)
 st.download_button("Download quadrant summary CSV", summary_df.to_csv(index=False), file_name="karnala-quadrant-summary.csv", mime="text/csv")
-st.caption("Field data supplied by Statistical Ecology Group 04. Thermal camera values should be reviewed against the original images before formal analysis.")
 st.markdown("</div>", unsafe_allow_html=True)
