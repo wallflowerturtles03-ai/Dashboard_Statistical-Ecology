@@ -213,7 +213,7 @@ with map_column:
         lon, lat = CENTERS[q]
         folium.CircleMarker(
             location=[lat, lon], radius=8,
-            color="#173c2a" #if q == current_q else "#fffdf7",
+            color="#173c2a", #if q == current_q else "#fffdf7"
             weight=3 if q == current_q else 2, fill=True, fill_color=fill, fill_opacity=1,
             tooltip=f"Quadrant {q} · WBT {rows[q]['wbt']:.1f} °C",
             popup=folium.Popup(f"Quadrant {q}", max_width=150),
