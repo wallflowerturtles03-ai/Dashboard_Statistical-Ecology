@@ -288,7 +288,7 @@ with detail_column:
     metric_col1.metric("Mean tree height", f"{tree['mean_height']:.1f} m" if tree["mean_height"] is not None else "Not recorded", help=f"{tree['height_method']}; n={tree['height_n']}")
     metric_col2.metric("Tree records", str(tree["tree_count"]))
 
-    st.markdown("**Thermal image · centre readings**")
+    st.markdown("**Thermal image · centre readings (mean)**")
     ground_values = [value for value in THERMAL[selected_q]["ground"] if 0 <= value <= 60]
     canopy_values = [value for value in THERMAL[selected_q]["canopy"] if 0 <= value <= 60]
     ground_mean = sum(ground_values) / len(ground_values)
@@ -317,7 +317,7 @@ with detail_column:
         x=[survey_wbt_mean, climate["wbt"]], y=["Survey mean", f"Quadrant {selected_q}"],
         orientation="h", marker_color=["#b9c9b8", wbt_color(climate["wbt"])],
         text=[f"{survey_wbt_mean:.1f} °C", f"{climate['wbt']:.1f} °C"], textposition="outside",
-        #hovertemplate="%{y}: %{x:.1f} °C<extra></extra>",
+        hovertemplate=None #"%{y}: %{x:.1f} °C<extra></extra>",
     ))
     comparison_chart.update_layout(height=115, margin={"l": 8, "r": 35, "t": 0, "b": 0}, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", showlegend=False, xaxis={"title": None, "visible": False, "range": [0, max(all_wbt) * 1.2]}, yaxis={"title": None}, font={"color": "#26352c"})
     st.plotly_chart(comparison_chart, use_container_width=True, config={"displayModeBar": False})
