@@ -212,8 +212,8 @@ with map_column:
             ).add_to(field_map)
         lon, lat = CENTERS[q]
         folium.CircleMarker(
-            location=[lat, lon], radius=10 if q == current_q else 7,
-            color="#173c2a" if q == current_q else "#fffdf7",
+            location=[lat, lon], radius=8,
+            color="#173c2a" #if q == current_q else "#fffdf7",
             weight=3 if q == current_q else 2, fill=True, fill_color=fill, fill_opacity=1,
             tooltip=f"Quadrant {q} · WBT {rows[q]['wbt']:.1f} °C",
             popup=folium.Popup(f"Quadrant {q}", max_width=150),
@@ -317,7 +317,7 @@ with detail_column:
         x=[survey_wbt_mean, climate["wbt"]], y=["Survey mean", f"Quadrant {selected_q}"],
         orientation="h", marker_color=["#b9c9b8", wbt_color(climate["wbt"])],
         text=[f"{survey_wbt_mean:.1f} °C", f"{climate['wbt']:.1f} °C"], textposition="outside",
-        hovertemplate="%{y}: %{x:.1f} °C<extra></extra>",
+        #hovertemplate="%{y}: %{x:.1f} °C<extra></extra>",
     ))
     comparison_chart.update_layout(height=115, margin={"l": 8, "r": 35, "t": 0, "b": 0}, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", showlegend=False, xaxis={"title": None, "visible": False, "range": [0, max(all_wbt) * 1.2]}, yaxis={"title": None}, font={"color": "#26352c"})
     st.plotly_chart(comparison_chart, use_container_width=True, config={"displayModeBar": False})
