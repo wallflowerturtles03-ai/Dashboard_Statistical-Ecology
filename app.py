@@ -223,7 +223,7 @@ with map_column:
             icon=folium.DivIcon(html=f'<div style="font-weight:700;font-size:11px;color:#173c2a;text-shadow:0 1px 4px white,0 0 4px white">Q{q}</div>'),
         ).add_to(field_map)
 
-    folium.LayerControl(position="topright").add_to(field_map)
+    folium.LayerControl(position="topright", collapse= False).add_to(field_map)
     map_result = st_folium(field_map, height=390, use_container_width=True, returned_objects=["last_object_clicked"], key="field_map")
     clicked = (map_result or {}).get("last_object_clicked")
     if isinstance(clicked, dict) and "lat" in clicked and "lng" in clicked:
