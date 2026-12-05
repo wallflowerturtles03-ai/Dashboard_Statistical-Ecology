@@ -374,7 +374,4 @@ st.dataframe(
 
 st.markdown('<div class="closing">', unsafe_allow_html=True)
 st.download_button("Download quadrant summary CSV", summary_df.to_csv(index=False), file_name="karnala-quadrant-summary.csv", mime="text/csv")
-st.download_button("Download report", data=REPORT_FILE.read_bytes(),file_name= Group_4_Report.name,
-        mime="application/pdf",
-    ) 
 st.markdown("</div>", unsafe_allow_html=True)
